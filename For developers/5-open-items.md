@@ -36,6 +36,6 @@ Email is now optional for a person. People without one are skipped by "Send all 
 - **Handbook PDF.** The version in Files has text problems on several pages and calls the event "KWS MUN 2026". Fix the source and upload it again.
 - **Campus Wi-Fi text, Portal URL and mail settings** under Settings still need real values.
 - **Master password.** Change it on the server at first sign-in.
-- **Itinerary (17 Dec).** Everyone now eats together, 12:00 to 1:00 PM. Day 3 has no closing ceremony in the itinerary, and the handbook PDF still shows the old times.
+- **Itinerary (17 Dec).** Everyone now eats together, 12:00 to 1:00 PM. The Day 3 closing ceremony is 2:15 to 3:45 PM. The handbook PDF still shows the old times.
 
 The names behind the data questions are in `data/notes/DATA_CLEANUP_REPORT.md`. That file holds personal information: do not forward it.
