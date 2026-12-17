@@ -1,0 +1,18 @@
+# /etc/caddy/Caddyfile  —  replace the name with the school subdomain.
+# Caddy obtains and renews the HTTPS certificate by itself. That needs the name
+# to resolve to this server and ports 80 and 443 to be reachable from outside.
+# For an internal-only server, add a line with the school's certificate:
+#     tls /etc/ssl/school/fullchain.pem /etc/ssl/school/key.pem
+
+mun.example.edu.np {
+	encode gzip
+
+	request_body {
+		# Largest upload the app accepts (database import).
+		max_size 55MB
+	}
+
+	# Caddy replaces any X-Forwarded-For sent by the visitor, keeps the Host
+	# header and sets X-Forwarded-Proto, which is what the app expects.
+	reverse_proxy 127.0.0.1:3000
+}

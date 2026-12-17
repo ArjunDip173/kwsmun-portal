@@ -1,0 +1,25 @@
+# /etc/systemd/system/kwsmun.service
+[Unit]
+Description=KWSMUN 7.0 delegate portal
+After=network.target
+
+[Service]
+User=kwsmun
+Group=kwsmun
+WorkingDirectory=/opt/kwsmun
+Environment=NODE_ENV=production
+Environment=TZ=Asia/Kathmandu
+ExecStart=/usr/bin/node scripts/serve.mjs
+Restart=always
+RestartSec=3
+# The app only ever needs to write inside its own data and build folders.
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/opt/kwsmun/data /opt/kwsmun/.next
+
+[Install]
+WantedBy=multi-user.target
